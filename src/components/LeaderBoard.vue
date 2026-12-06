@@ -29,10 +29,10 @@ const loading = ref(true);
 
 onMounted(async () => {
     const leaderBoard : LeaderBoardItem[] = await fetchLeaderBoard();
+    loading.value = false;
     if(leaderBoard.length === 0) return;
 
     items.value = leaderBoard;
-    loading.value = false;
 
     // Fetch new leaderboard every few minutes
     setInterval(async () => {
